@@ -162,6 +162,18 @@ section > h2 { margin-left: auto; margin-right: auto; }
   object-fit: cover;
 }
 
+/* Affiche entière, sans recadrage ni cadre coloré */
+.photo-entiere {
+  aspect-ratio: auto;
+  background: none;
+  border-radius: 12px;
+}
+
+.photo-entiere img {
+  height: auto;
+  object-fit: contain;
+}
+
 /* Carte */
 .carte { background: var(--fond); }
 
