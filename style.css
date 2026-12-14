@@ -1,0 +1,276 @@
+/* PATATRUCK, charte : rouge #B54A3F, sapin #4A6B5C, crème #F7EEDD, fond #EDE0C6, ardoise #3E4246, doré #F2D193 */
+
+:root {
+  --rouge: #B54A3F;
+  --sapin: #4A6B5C;
+  --creme: #F7EEDD;
+  --fond: #EDE0C6;
+  --ardoise: #3E4246;
+  --dore: #F2D193;
+}
+
+* { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ardoise);
+  background: var(--creme);
+}
+
+h1, h2, h3 {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.6em;
+}
+
+h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); text-align: center; }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--rouge); }
+
+section {
+  padding: 2.5rem 1.25rem;
+  scroll-margin-top: 5rem;
+}
+
+/* En-tête */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 0.8rem 1rem;
+  background: var(--creme);
+  border-bottom: 2px dashed var(--fond);
+}
+
+.logo {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.pata { color: var(--rouge); }
+.truck { color: var(--ardoise); }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem 0.9rem;
+  font-weight: 600;
+}
+
+.menu a {
+  color: var(--ardoise);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:hover { color: var(--rouge); }
+
+/* Accueil */
+.hero {
+  text-align: center;
+  background: var(--creme);
+}
+
+.logo-big {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(3rem, 16vw, 6rem);
+  line-height: 1;
+  margin: 0;
+}
+
+.mascotte {
+  width: min(70vw, 300px);
+  aspect-ratio: 1 / 1;
+  margin: 1.5rem auto;
+  border-radius: 50%;
+}
+
+.mascotte img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slogan {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  color: var(--sapin);
+  margin: 0 0 1.2rem;
+}
+
+.bandeau {
+  display: inline-block;
+  margin: 0;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--dore);
+  color: var(--ardoise);
+  font-size: 1.15rem;
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+/* Photos */
+.photo {
+  aspect-ratio: 4 / 3;
+  background: var(--fond);
+  border-radius: 16px;
+  overflow: hidden;
+}
+
+.photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Carte */
+.carte { background: var(--fond); }
+
+.intro {
+  text-align: center;
+  max-width: 36ch;
+  margin: 0 auto 1.8rem;
+}
+
+.grille {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.2rem;
+  max-width: 1100px;
+  margin: 0 auto;
+}
+
+@media (min-width: 640px) {
+  .grille { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (min-width: 960px) {
+  .grille { grid-template-columns: repeat(3, 1fr); }
+}
+
+.plat {
+  background: var(--creme);
+  border-radius: 20px;
+  padding: 1rem;
+  box-shadow: 0 3px 0 rgba(62, 66, 70, 0.12);
+}
+
+.plat h3 {
+  font-size: 1.25rem;
+  margin: 0.9rem 0 0.4rem;
+}
+
+.plat.extra {
+  border: 2px dashed var(--rouge);
+  box-shadow: none;
+}
+
+.prix {
+  display: inline-block;
+  margin-top: 0.3rem;
+  padding: 0.2rem 0.8rem;
+  border-radius: 999px;
+  background: var(--dore);
+  color: var(--ardoise);
+  font-weight: 800;
+}
+
+.prix-lignes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+  margin: 0.3rem 0 0;
+}
+
+.note {
+  margin: 0.2rem 0 0;
+  font-size: 0.95rem;
+}
+
+/* Le local (vert sapin, jamais collé à un grand aplat rouge) */
+.local {
+  background: var(--sapin);
+  color: var(--creme);
+  max-width: 100%;
+}
+
+.local h2 { color: var(--creme); }
+
+.local p { max-width: 42ch; margin: 0 auto 1rem; text-align: center; }
+
+.local ul {
+  max-width: 36ch;
+  margin: 0 auto 1.2rem;
+  padding-left: 1.2rem;
+}
+
+.local li { margin: 0.5rem 0; }
+
+.local .accent {
+  font-family: "Alfa Slab One", Georgia, serif;
+  color: var(--dore);
+  font-size: 1.2rem;
+}
+
+/* Où nous trouver */
+.ou {
+  background: var(--creme);
+  text-align: center;
+}
+
+.ou .grand {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(1.2rem, 4.5vw, 1.7rem);
+  max-width: 24ch;
+  margin: 0 auto;
+  color: var(--ardoise);
+}
+
+/* Contact */
+.contact { background: var(--fond); }
+
+.contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 0 auto;
+  max-width: 28rem;
+}
+
+.contact li {
+  margin: 0.8rem 0;
+  font-size: 1.1rem;
+  word-break: break-word;
+}
+
+.contact a {
+  color: var(--ardoise);
+  font-weight: 600;
+}
+
+/* Pied de page */
+footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--creme);
+  border-top: 2px dashed var(--fond);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+}
