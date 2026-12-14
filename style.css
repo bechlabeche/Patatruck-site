@@ -12,13 +12,15 @@
 * { box-sizing: border-box; }
 
 html {
+  overflow-x: clip;
   scroll-behavior: smooth;
-  /* Défilement par « arrêts sur image » : chaque section s'aligne en douceur sur le haut de l'écran */
+  /* Défilement par « arrêts sur image » : chaque section s'aligne en douceur */
   scroll-snap-type: y proximity;
 }
 
 body {
   margin: 0;
+  overflow-x: clip;
   font-family: "Bricolage Grotesque", system-ui, sans-serif;
   font-size: 1.05rem;
   line-height: 1.55;
@@ -33,14 +35,14 @@ h1, h2, h3 {
   margin: 0 0 0.6em;
 }
 
-h2 { font-size: clamp(1.7rem, 6vw, 2.4rem); text-align: center; }
+h2 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
 
 img { max-width: 100%; display: block; }
 
 a { color: var(--rouge); }
 
+/* Sections : pleines hauteur d'écran, contenu centré */
 section {
-  /* Chaque section centrée, pleine hauteur d'écran au minimum */
   min-height: 100vh;
   min-height: 100svh;
   display: flex;
@@ -48,9 +50,10 @@ section {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 3.5rem 1.25rem;
+  padding: 4rem 1.25rem;
   scroll-margin-top: 4.5rem;
   scroll-snap-align: start;
+  overflow-x: clip;
 }
 
 section > * {
@@ -58,7 +61,8 @@ section > * {
   max-width: 1100px;
 }
 
-section > h2 { margin-left: auto; margin-right: auto; }
+.creme { background: var(--creme); }
+.fond { background: var(--fond); }
 
 /* En-tête */
 .site-header {
@@ -69,11 +73,11 @@ section > h2 { margin-left: auto; margin-right: auto; }
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  text-align: center;
   gap: 0.5rem 1rem;
   padding: 0.8rem 1rem;
   background: var(--creme);
   border-bottom: 2px dashed var(--fond);
+  text-align: center;
 }
 
 .logo {
@@ -101,11 +105,17 @@ section > h2 { margin-left: auto; margin-right: auto; }
 
 .menu a:hover { color: var(--rouge); }
 
-/* Accueil */
-.hero {
-  text-align: center;
-  background: var(--creme);
+.kicker {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem;
 }
+
+/* Accueil */
+.hero { background: var(--creme); }
 
 .logo-big {
   font-family: "Alfa Slab One", Georgia, serif;
@@ -120,7 +130,6 @@ section > h2 { margin-left: auto; margin-right: auto; }
   width: min(70vw, 300px);
   aspect-ratio: 1 / 1;
   margin: 1.5rem auto;
-  border-radius: 50%;
 }
 
 .mascotte img {
@@ -148,142 +157,158 @@ section > h2 { margin-left: auto; margin-right: auto; }
   transform: rotate(-2deg);
 }
 
-/* Photos */
-.photo {
-  aspect-ratio: 4 / 3;
-  background: var(--fond);
-  border-radius: 16px;
-  overflow: hidden;
+.defiler {
+  margin: 2rem 0 0;
+  font-weight: 600;
+  color: var(--ardoise);
+  opacity: 0.7;
 }
 
-.photo img {
+/* Introduction de la carte */
+.intro-carte { min-height: 60vh; }
+
+.intro-carte p:not(.kicker) { max-width: 36ch; margin: 0 auto; }
+
+/* Fiche d'une recette */
+.fiche {
+  padding: 3.5rem 1.25rem;
+}
+
+.fiche-photo {
+  aspect-ratio: 4 / 3;
+  border-radius: 22px;
+  overflow: hidden;
+  background: var(--fond);
+  box-shadow: 0 6px 0 rgba(62, 66, 70, 0.12);
+}
+
+.fiche-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Affiche entière, sans recadrage ni cadre coloré */
-.photo-entiere {
+/* Affiche entière (le petit déjeuner) */
+.fiche-photo.entiere {
   aspect-ratio: auto;
   background: none;
+  box-shadow: none;
   border-radius: 12px;
 }
 
-.photo-entiere img {
+.fiche-photo.entiere img {
   height: auto;
   object-fit: contain;
 }
 
-/* Carte */
-.carte { background: var(--fond); }
-
-.intro {
-  text-align: center;
-  max-width: 36ch;
-  margin: 0 auto 1.8rem;
+.fiche-texte {
+  max-width: 560px;
+  margin: 1.5rem auto 0;
 }
 
-.grille {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 1.2rem;
-  max-width: 1100px;
-  margin: 0 auto;
+.titre {
+  font-size: clamp(2.2rem, 9vw, 3.6rem);
+  margin: 0 0 0.4rem;
 }
 
-@media (min-width: 640px) {
-  .grille { grid-template-columns: repeat(2, 1fr); }
+.desc {
+  font-size: 1.15rem;
+  margin: 0 0 1rem;
 }
 
-@media (min-width: 960px) {
-  .grille { grid-template-columns: repeat(3, 1fr); }
-}
-
-.plat {
-  background: var(--creme);
-  border-radius: 20px;
-  padding: 1rem;
-  box-shadow: 0 3px 0 rgba(62, 66, 70, 0.12);
-}
-
-.plat h3 {
-  font-size: 1.25rem;
-  margin: 0.9rem 0 0.4rem;
-}
-
-.plat.extra {
-  border: 2px dashed var(--rouge);
-  box-shadow: none;
-}
-
-.prix {
+.prix-gros {
   display: inline-block;
-  margin-top: 0.3rem;
-  padding: 0.2rem 0.8rem;
+  margin: 0;
+  padding: 0.3rem 1.2rem;
   border-radius: 999px;
   background: var(--dore);
   color: var(--ardoise);
+  font-size: clamp(1.5rem, 6vw, 2rem);
   font-weight: 800;
-}
-
-.prix-lignes {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.4rem;
-  margin: 0.3rem 0 0;
+  transform: rotate(-2deg);
 }
 
 .note {
-  margin: 0.2rem 0 0;
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+}
+
+/* Texte à compléter, bien visible pour ne pas l'oublier */
+.a-completer {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border: 2px dashed var(--rouge);
+  border-radius: 10px;
+  color: var(--rouge);
   font-size: 0.95rem;
+}
+
+/* Sur écran plus large : photo et texte côte à côte, en alternance */
+@media (min-width: 800px) {
+  .fiche {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+    text-align: left;
+  }
+
+  .fiche > * { max-width: none; }
+
+  .fiche.inverse .fiche-photo { order: 2; }
+
+  .fiche-texte { margin: 0; }
+
+  .fiche-photo.entiere { max-width: 420px; justify-self: center; }
 }
 
 /* Le local (vert sapin, jamais collé à un grand aplat rouge) */
 .local {
   background: var(--sapin);
   color: var(--creme);
-  max-width: 100%;
 }
 
 .local h2 { color: var(--creme); }
 
-.local p { max-width: 42ch; margin: 0 auto 1rem; text-align: center; }
-
-.local ul {
-  max-width: 36ch;
-  margin: 0 auto 1.2rem;
-  padding-left: 1.2rem;
+.liste-local {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem auto;
+  max-width: 30rem;
+  font-size: 1.2rem;
 }
 
-.local li { margin: 0.5rem 0; }
+.liste-local li {
+  padding: 0.9rem 1.2rem;
+  margin: 0.6rem 0;
+  border-radius: 16px;
+  background: rgba(247, 238, 221, 0.12);
+}
 
 .local .accent {
   font-family: "Alfa Slab One", Georgia, serif;
   color: var(--dore);
-  font-size: 1.2rem;
+  font-size: 1.3rem;
 }
 
 /* Où nous trouver */
 .ou {
   background: var(--creme);
-  text-align: center;
 }
 
 .ou .grand {
   font-family: "Alfa Slab One", Georgia, serif;
-  font-size: clamp(1.2rem, 4.5vw, 1.7rem);
-  max-width: 24ch;
+  font-size: clamp(1.4rem, 5vw, 2.1rem);
+  max-width: 22ch;
   margin: 0 auto;
   color: var(--ardoise);
 }
 
 /* Contact */
-.contact { background: var(--fond); }
-
 .contact ul {
   list-style: none;
   padding: 0;
-  margin: 0 auto;
+  margin: 1rem auto 0;
   max-width: 28rem;
 }
 
@@ -307,6 +332,47 @@ footer {
   border-top: 2px dashed var(--fond);
 }
 
+/* Animations d'apparition (uniquement si le JavaScript est actif) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(36px);
+  transition: opacity 0.7s ease var(--d, 0s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+}
+
+.js .reveal-photo {
+  opacity: 0;
+  transform: scale(0.88) rotate(-2deg);
+  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15);
+}
+
+/* Effet « bam » : le titre et le prix arrivent avec un petit rebond */
+.js .bam {
+  opacity: 0;
+  transform: scale(1.12);
+  transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
+}
+
+.js .reveal.in,
+.js .reveal-photo.in {
+  opacity: 1;
+  transform: none;
+}
+
+.js .bam.in {
+  opacity: 1;
+  transform: scale(1) rotate(-2deg);
+}
+
+.js .titre.bam.in { transform: none; }
+
+/* Pour les personnes qui préfèrent limiter les animations */
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; scroll-snap-type: none; }
+  .js .reveal,
+  .js .reveal-photo,
+  .js .bam {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
 }
