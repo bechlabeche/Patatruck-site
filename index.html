@@ -34,107 +34,132 @@
     </div>
     <p class="slogan">La patate au four des Ardennes</p>
     <p class="bandeau">Ouverture septembre 2027</p>
-    <p class="defiler">Faites défiler ↓</p>
   </section>
 
-  <!-- 2. La carte : une fiche par recette -->
-  <section id="carte" class="intro-carte creme">
-    <p class="kicker reveal">La carte</p>
-    <h2 class="reveal">Des patates au four, garnies à la main</h2>
-    <p class="reveal">Chaque recette a sa fiche. Faites défiler pour découvrir.</p>
-  </section>
-
-  <section class="fiche fond" id="simple">
-    <div class="fiche-photo reveal-photo"><img src="images/simple.jpg" alt="La Simple" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 1</p>
-      <h3 class="titre bam">La Simple</h3>
-      <p class="desc reveal">La patate au four dans sa version la plus simple.</p>
-      <p class="prix-gros bam">5 €</p>
+  <!-- Bandeau défilant -->
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-piste">
+      <span>La patate au four des Ardennes · Ouverture septembre 2027 · À emporter · Vielsalm ·</span>
+      <span>La patate au four des Ardennes · Ouverture septembre 2027 · À emporter · Vielsalm ·</span>
     </div>
+  </div>
+
+  <!-- 2. La carte : chaque recette défile sous les yeux -->
+  <section id="carte" class="carte-intro">
+    <p class="kicker">La carte</p>
+    <h2>Des patates au four, garnies à la main</h2>
+    <p>Faites défiler pour découvrir chaque recette.</p>
   </section>
 
-  <section class="fiche creme inverse" id="classique">
-    <div class="fiche-photo reveal-photo"><img src="images/classique.jpg" alt="La Classique" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 2</p>
-      <h3 class="titre bam">La Classique</h3>
-      <p class="desc reveal"><span class="a-completer">Description à compléter</span></p>
-      <p class="prix-gros bam">7,50 €</p>
+  <article class="scene" data-scene id="simple">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/simple.jpg" alt="La Simple" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 1</p>
+        <h3 class="titre">La Simple</h3>
+        <p class="desc">La patate au four dans sa version la plus simple.</p>
+        <p class="prix-gros">5 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche fond" id="fromage">
-    <div class="fiche-photo reveal-photo"><img src="images/fromage.jpg" alt="La Fromage" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 3</p>
-      <h3 class="titre bam">La Fromage</h3>
-      <p class="desc reveal">Une patate au four garnie de fromage.</p>
-      <p class="prix-gros bam">7,50 €</p>
+  <article class="scene" data-scene id="classique">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/classique.jpg" alt="La Classique" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 2</p>
+        <h3 class="titre">La Classique</h3>
+        <p class="desc"><span class="a-completer">Description à compléter</span></p>
+        <p class="prix-gros">7,50 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche creme inverse" id="bolo">
-    <div class="fiche-photo reveal-photo"><img src="images/bolo.jpg" alt="La Bolo" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 4</p>
-      <h3 class="titre bam">La Bolo</h3>
-      <p class="desc reveal"><span class="a-completer">Description à compléter</span></p>
-      <p class="prix-gros bam">7,50 €</p>
+  <article class="scene" data-scene id="fromage">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/fromage.jpg" alt="La Fromage" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 3</p>
+        <h3 class="titre">La Fromage</h3>
+        <p class="desc">Une patate au four garnie de fromage.</p>
+        <p class="prix-gros">7,50 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche fond" id="vege">
-    <div class="fiche-photo reveal-photo"><img src="images/vege.jpg" alt="La Végé" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 5</p>
-      <h3 class="titre bam">La Végé</h3>
-      <p class="desc reveal">La version végétarienne.</p>
-      <p class="prix-gros bam">7,50 €</p>
+  <article class="scene" data-scene id="bolo">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/bolo.jpg" alt="La Bolo" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 4</p>
+        <h3 class="titre">La Bolo</h3>
+        <p class="desc"><span class="a-completer">Description à compléter</span></p>
+        <p class="prix-gros">7,50 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche creme inverse" id="effilochee">
-    <div class="fiche-photo reveal-photo"><img src="images/effilochee.jpg" alt="L'Effilochée de bœuf" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 6</p>
-      <h3 class="titre bam">L'Effilochée de bœuf</h3>
-      <p class="desc reveal">Du bœuf effiloché sur une patate au four.</p>
-      <p class="prix-gros bam">7,50 €</p>
+  <article class="scene" data-scene id="vege">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/vege.jpg" alt="La Végé" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 5</p>
+        <h3 class="titre">La Végé</h3>
+        <p class="desc">La version végétarienne.</p>
+        <p class="prix-gros">7,50 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche fond" id="patate-douce">
-    <div class="fiche-photo reveal-photo"><img src="images/patate-douce.jpg" alt="Patate douce chèvre-miel" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Recette 7</p>
-      <h3 class="titre bam">Patate douce chèvre-miel</h3>
-      <p class="desc reveal">Patate douce, chèvre et miel.</p>
-      <p class="prix-gros bam">8 €</p>
+  <article class="scene" data-scene id="effilochee">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/effilochee.jpg" alt="L'Effilochée de bœuf" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 6</p>
+        <h3 class="titre">L'Effilochée de bœuf</h3>
+        <p class="desc">Du bœuf effiloché sur une patate au four.</p>
+        <p class="prix-gros">7,50 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche creme inverse" id="petit-dej">
-    <div class="fiche-photo entiere reveal-photo"><img src="images/petit-dejeuner.jpg" alt="Le Petit Déjeuner : beurre, bacon grillé, œufs au plat, au four, ciboulette" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">Le matin</p>
-      <h3 class="titre bam">Le Petit Déjeuner</h3>
-      <p class="desc reveal">Beurre, bacon grillé, œufs au plat, au four, ciboulette.</p>
-      <p class="prix-gros bam">5 €</p>
-      <p class="reveal note"><strong>Café offert avec ta patate</strong> · 1 € le café seul</p>
+  <article class="scene" data-scene id="patate-douce">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/patate-douce.jpg" alt="Patate douce chèvre-miel" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Recette 7</p>
+        <h3 class="titre">Patate douce chèvre-miel</h3>
+        <p class="desc">Patate douce, chèvre et miel.</p>
+        <p class="prix-gros">8 €</p>
+      </div>
     </div>
-  </section>
+  </article>
 
-  <section class="fiche fond" id="dauphines">
-    <div class="fiche-photo reveal-photo"><img src="images/dauphines.jpg" alt="Pommes dauphines" onerror="this.remove()"></div>
-    <div class="fiche-texte">
-      <p class="kicker reveal">En accompagnement</p>
-      <h3 class="titre bam">Pommes dauphines</h3>
-      <p class="desc reveal">Faites maison, avec nos épices maison.</p>
-      <p class="prix-gros bam">3 € le cornet</p>
-      <p class="reveal note">ou <strong>+2 €</strong> avec une patate</p>
+  <article class="scene" data-scene id="petit-dej">
+    <div class="sticky">
+      <div class="plat-photo entiere"><img src="images/petit-dejeuner.jpg" alt="Le Petit Déjeuner : beurre, bacon grillé, œufs au plat, au four, ciboulette" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">Le matin</p>
+        <h3 class="titre">Le Petit Déjeuner</h3>
+        <p class="desc">Beurre, bacon grillé, œufs au plat, au four, ciboulette.</p>
+        <p class="prix-gros">5 €</p>
+        <p class="note"><strong>Café offert avec ta patate</strong> · 1 € le café seul</p>
+      </div>
     </div>
-  </section>
+  </article>
+
+  <article class="scene" data-scene id="dauphines">
+    <div class="sticky">
+      <div class="plat-photo"><img src="images/dauphines.jpg" alt="Pommes dauphines" onerror="this.remove()"></div>
+      <div class="plat-texte">
+        <p class="kicker">En accompagnement</p>
+        <h3 class="titre">Pommes dauphines</h3>
+        <p class="desc">Faites maison, avec nos épices maison.</p>
+        <p class="prix-gros">3 € le cornet</p>
+        <p class="note">ou <strong>+2 €</strong> avec une patate</p>
+      </div>
+    </div>
+  </article>
 
   <!-- 3. Le local -->
   <section id="local" class="local">
@@ -155,7 +180,7 @@
   </section>
 
   <!-- 5. Contact -->
-  <section id="contact" class="contact fond">
+  <section id="contact" class="contact">
     <p class="kicker reveal">Contact</p>
     <h2 class="reveal">Une question, une commande ?</h2>
     <ul>
@@ -174,7 +199,7 @@
 </footer>
 
 <script>
-  // Fait apparaître chaque élément en douceur quand il arrive dans l'écran
+  // 1. Les textes et sections apparaissent en douceur à l'arrivée dans l'écran
   const observer = new IntersectionObserver((entrees) => {
     entrees.forEach((entree) => {
       if (entree.isIntersecting) {
@@ -182,9 +207,28 @@
         observer.unobserve(entree.target);
       }
     });
-  }, { threshold: 0.25 });
+  }, { threshold: 0.2 });
+  document.querySelectorAll('.reveal').forEach((el) => observer.observe(el));
 
-  document.querySelectorAll('.reveal, .reveal-photo, .bam').forEach((el) => observer.observe(el));
+  // 2. Défilement continu des recettes : chaque scène reçoit une progression de 0 à 1
+  const scenes = [...document.querySelectorAll('[data-scene]')];
+  let attente = false;
+  function majScenes() {
+    attente = false;
+    const vh = window.innerHeight;
+    scenes.forEach((scene) => {
+      const r = scene.getBoundingClientRect();
+      const distance = r.height - vh;
+      const p = distance > 0 ? Math.min(1, Math.max(0, -r.top / distance)) : 0.5;
+      scene.style.setProperty('--p', p.toFixed(3));
+    });
+  }
+  function demandeMaj() {
+    if (!attente) { attente = true; requestAnimationFrame(majScenes); }
+  }
+  window.addEventListener('scroll', demandeMaj, { passive: true });
+  window.addEventListener('resize', demandeMaj);
+  majScenes();
 </script>
 
 </body>

@@ -7,6 +7,7 @@
   --fond: #EDE0C6;
   --ardoise: #3E4246;
   --dore: #F2D193;
+  --entete: 4.6rem;
 }
 
 * { box-sizing: border-box; }
@@ -14,8 +15,6 @@
 html {
   overflow-x: clip;
   scroll-behavior: smooth;
-  /* Défilement par « arrêts sur image » : chaque section s'aligne en douceur */
-  scroll-snap-type: y proximity;
 }
 
 body {
@@ -32,7 +31,7 @@ h1, h2, h3 {
   font-family: "Alfa Slab One", Georgia, serif;
   font-weight: 400;
   line-height: 1.15;
-  margin: 0 0 0.6em;
+  margin: 0 0 0.5em;
 }
 
 h2 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
@@ -41,28 +40,22 @@ img { max-width: 100%; display: block; }
 
 a { color: var(--rouge); }
 
-/* Sections : pleines hauteur d'écran, contenu centré */
+/* Sections : fond unique, contenu centré, sans vide superflu */
 section {
-  min-height: 100vh;
-  min-height: 100svh;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
   text-align: center;
   padding: 4rem 1.25rem;
-  scroll-margin-top: 4.5rem;
-  scroll-snap-align: start;
+  scroll-margin-top: var(--entete);
   overflow-x: clip;
 }
 
 section > * {
   width: 100%;
-  max-width: 1100px;
+  max-width: 1000px;
 }
-
-.creme { background: var(--creme); }
-.fond { background: var(--fond); }
 
 /* En-tête */
 .site-header {
@@ -73,10 +66,9 @@ section > * {
   flex-wrap: wrap;
   align-items: center;
   justify-content: center;
-  gap: 0.5rem 1rem;
-  padding: 0.8rem 1rem;
+  gap: 0.4rem 1rem;
+  padding: 0.7rem 1rem;
   background: var(--creme);
-  border-bottom: 2px dashed var(--fond);
   text-align: center;
 }
 
@@ -93,7 +85,7 @@ section > * {
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
-  gap: 0.4rem 0.9rem;
+  gap: 0.3rem 0.9rem;
   font-weight: 600;
 }
 
@@ -115,7 +107,10 @@ section > * {
 }
 
 /* Accueil */
-.hero { background: var(--creme); }
+.hero {
+  min-height: calc(100svh - var(--entete));
+  background: var(--creme);
+}
 
 .logo-big {
   font-family: "Alfa Slab One", Georgia, serif;
@@ -127,9 +122,9 @@ section > * {
 }
 
 .mascotte {
-  width: min(70vw, 300px);
+  width: min(62vw, 280px);
   aspect-ratio: 1 / 1;
-  margin: 1.5rem auto;
+  margin: 1.2rem auto;
 }
 
 .mascotte img {
@@ -157,63 +152,110 @@ section > * {
   transform: rotate(-2deg);
 }
 
-.defiler {
-  margin: 2rem 0 0;
-  font-weight: 600;
+/* Bandeau défilant (tapis roulant) */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: var(--dore);
   color: var(--ardoise);
-  opacity: 0.7;
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1.1rem;
+  padding: 0.7rem 0;
+}
+
+.ticker-piste {
+  display: inline-block;
+  animation: defile 28s linear infinite;
+}
+
+.ticker-piste span { padding-right: 0.4rem; }
+
+@keyframes defile {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
 }
 
 /* Introduction de la carte */
-.intro-carte { min-height: 60vh; }
-
-.intro-carte p:not(.kicker) { max-width: 36ch; margin: 0 auto; }
-
-/* Fiche d'une recette */
-.fiche {
-  padding: 3.5rem 1.25rem;
+.carte-intro {
+  min-height: 70svh;
+  background: var(--creme);
 }
 
-.fiche-photo {
-  aspect-ratio: 4 / 3;
-  border-radius: 22px;
+.carte-intro p:not(.kicker) {
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+/* Scène d'une recette : grande hauteur de défilement, contenu collé à l'écran */
+.scene {
+  position: relative;
+  height: 135svh;
+  background: var(--creme);
+  --p: 0.5;
+}
+
+.sticky {
+  position: sticky;
+  top: var(--entete);
+  height: calc(100svh - var(--entete));
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem;
   overflow: hidden;
-  background: var(--fond);
-  box-shadow: 0 6px 0 rgba(62, 66, 70, 0.12);
 }
 
-.fiche-photo img {
+/* Photo fondue dans le fond : pas de bord visible */
+.plat-photo {
+  width: min(78vw, 400px);
+  aspect-ratio: 4 / 3;
+  transform: translateY(calc((0.5 - var(--p)) * 70px))
+             scale(calc(0.9 + 0.1 * (1 - 4 * (var(--p) - 0.5) * (var(--p) - 0.5))));
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+}
+
+.plat-photo img {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* Affiche entière (le petit déjeuner) */
-.fiche-photo.entiere {
+/* Affiche entière : son fond est lui-même fondu dans la page */
+.plat-photo.entiere {
   aspect-ratio: auto;
-  background: none;
-  box-shadow: none;
-  border-radius: 12px;
+  width: min(72vw, 330px);
+  max-height: 40svh;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
 }
 
-.fiche-photo.entiere img {
+.plat-photo.entiere img {
   height: auto;
+  max-height: 40svh;
+  width: auto;
+  margin: 0 auto;
   object-fit: contain;
 }
 
-.fiche-texte {
-  max-width: 560px;
-  margin: 1.5rem auto 0;
+/* Texte qui entre puis sort avec le défilement */
+.plat-texte {
+  max-width: 520px;
+  opacity: calc(clamp(0, (var(--p) - 0.1) * 5, 1) * clamp(0, (0.92 - var(--p)) * 5, 1));
+  transform: translateY(calc((0.5 - var(--p)) * 40px));
 }
 
 .titre {
-  font-size: clamp(2.2rem, 9vw, 3.6rem);
-  margin: 0 0 0.4rem;
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  margin: 0 0 0.3rem;
 }
 
 .desc {
-  font-size: 1.15rem;
-  margin: 0 0 1rem;
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
 }
 
 .prix-gros {
@@ -223,7 +265,7 @@ section > * {
   border-radius: 999px;
   background: var(--dore);
   color: var(--ardoise);
-  font-size: clamp(1.5rem, 6vw, 2rem);
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
   font-weight: 800;
   transform: rotate(-2deg);
 }
@@ -243,29 +285,37 @@ section > * {
   font-size: 0.95rem;
 }
 
-/* Sur écran plus large : photo et texte côte à côte, en alternance */
-@media (min-width: 800px) {
-  .fiche {
-    display: grid;
-    grid-template-columns: 1fr 1fr;
-    gap: 3rem;
-    align-items: center;
-    text-align: left;
-  }
-
-  .fiche > * { max-width: none; }
-
-  .fiche.inverse .fiche-photo { order: 2; }
-
-  .fiche-texte { margin: 0; }
-
-  .fiche-photo.entiere { max-width: 420px; justify-self: center; }
+/* Petits écrans en hauteur : texte un peu plus compact pour tout garder visible */
+@media (max-height: 760px) {
+  .plat-texte .titre { font-size: 1.8rem; }
+  .plat-texte .desc { font-size: 1rem; margin-bottom: 0.5rem; }
+  .plat-texte .note { margin-top: 0.4rem; font-size: 0.92rem; }
+  .prix-gros { font-size: 1.3rem; }
 }
 
-/* Le local (vert sapin, jamais collé à un grand aplat rouge) */
+/* Écran large : photo et texte côte à côte */
+@media (min-width: 800px) {
+  .sticky {
+    flex-direction: row;
+    gap: 4rem;
+    padding: 2rem 4rem;
+  }
+
+  .scene:nth-of-type(even) .sticky { flex-direction: row-reverse; }
+
+  .plat-photo { width: min(44vw, 520px); }
+
+  .plat-photo.entiere { width: min(34vw, 380px); max-height: 80svh; }
+  .plat-photo.entiere img { max-height: 80svh; }
+
+  .plat-texte { text-align: left; }
+}
+
+/* Le local (vert sapin, entouré de crème) */
 .local {
   background: var(--sapin);
   color: var(--creme);
+  padding: 4.5rem 1.25rem;
 }
 
 .local h2 { color: var(--creme); }
@@ -292,9 +342,7 @@ section > * {
 }
 
 /* Où nous trouver */
-.ou {
-  background: var(--creme);
-}
+.ou { background: var(--creme); padding: 4.5rem 1.25rem; }
 
 .ou .grand {
   font-family: "Alfa Slab One", Georgia, serif;
@@ -305,6 +353,8 @@ section > * {
 }
 
 /* Contact */
+.contact { background: var(--creme); padding: 4.5rem 1.25rem; }
+
 .contact ul {
   list-style: none;
   padding: 0;
@@ -329,50 +379,22 @@ footer {
   text-align: center;
   font-size: 0.9rem;
   background: var(--creme);
-  border-top: 2px dashed var(--fond);
 }
 
-/* Animations d'apparition (uniquement si le JavaScript est actif) */
+/* Apparition douce des textes des autres sections (si le JavaScript est actif) */
 .js .reveal {
   opacity: 0;
-  transform: translateY(36px);
-  transition: opacity 0.7s ease var(--d, 0s), transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1) var(--d, 0s);
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
 }
 
-.js .reveal-photo {
-  opacity: 0;
-  transform: scale(0.88) rotate(-2deg);
-  transition: opacity 0.6s ease, transform 0.9s cubic-bezier(0.2, 0.9, 0.3, 1.15);
-}
-
-/* Effet « bam » : le titre et le prix arrivent avec un petit rebond */
-.js .bam {
-  opacity: 0;
-  transform: scale(1.12);
-  transition: opacity 0.25s ease, transform 0.5s cubic-bezier(0.3, 1.6, 0.5, 1);
-}
-
-.js .reveal.in,
-.js .reveal-photo.in {
+.js .reveal.in {
   opacity: 1;
   transform: none;
 }
 
-.js .bam.in {
-  opacity: 1;
-  transform: scale(1) rotate(-2deg);
-}
-
-.js .titre.bam.in { transform: none; }
-
-/* Pour les personnes qui préfèrent limiter les animations */
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; scroll-snap-type: none; }
-  .js .reveal,
-  .js .reveal-photo,
-  .js .bam {
-    opacity: 1 !important;
-    transform: none !important;
-    transition: none !important;
-  }
+  html { scroll-behavior: auto; }
+  .ticker-piste { animation: none; }
+  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
 }
