@@ -11,7 +11,11 @@
 
 * { box-sizing: border-box; }
 
-html { scroll-behavior: smooth; }
+html {
+  scroll-behavior: smooth;
+  /* Défilement par « arrêts sur image » : chaque section s'aligne en douceur sur le haut de l'écran */
+  scroll-snap-type: y proximity;
+}
 
 body {
   margin: 0;
@@ -36,9 +40,25 @@ img { max-width: 100%; display: block; }
 a { color: var(--rouge); }
 
 section {
-  padding: 2.5rem 1.25rem;
-  scroll-margin-top: 5rem;
+  /* Chaque section centrée, pleine hauteur d'écran au minimum */
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3.5rem 1.25rem;
+  scroll-margin-top: 4.5rem;
+  scroll-snap-align: start;
 }
+
+section > * {
+  width: 100%;
+  max-width: 1100px;
+}
+
+section > h2 { margin-left: auto; margin-right: auto; }
 
 /* En-tête */
 .site-header {
@@ -48,7 +68,8 @@ section {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  justify-content: space-between;
+  justify-content: center;
+  text-align: center;
   gap: 0.5rem 1rem;
   padding: 0.8rem 1rem;
   background: var(--creme);
@@ -67,6 +88,7 @@ section {
 .menu {
   display: flex;
   flex-wrap: wrap;
+  justify-content: center;
   gap: 0.4rem 0.9rem;
   font-weight: 600;
 }
@@ -272,5 +294,5 @@ footer {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  html { scroll-behavior: auto; }
+  html { scroll-behavior: auto; scroll-snap-type: none; }
 }
