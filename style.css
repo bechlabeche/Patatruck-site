@@ -1,6 +1,7 @@
 /* PATATRUCK, charte : rouge #B54A3F, sapin #4A6B5C, crème #F7EEDD, fond #EDE0C6, ardoise #3E4246, doré #F2D193 */
 
 :root {
+  color-scheme: light;
   --rouge: #B54A3F;
   --sapin: #4A6B5C;
   --creme: #F7EEDD;
@@ -47,7 +48,7 @@ section {
   align-items: center;
   justify-content: center;
   text-align: center;
-  padding: 4rem 1.25rem;
+  padding: 3rem 1.25rem;
   scroll-margin-top: var(--entete);
   overflow-x: clip;
 }
@@ -156,11 +157,11 @@ section > * {
 .ticker {
   overflow: hidden;
   white-space: nowrap;
-  background: var(--dore);
-  color: var(--ardoise);
+  background: transparent;
+  color: var(--sapin);
   font-family: "Alfa Slab One", Georgia, serif;
-  font-size: 1.1rem;
-  padding: 0.7rem 0;
+  font-size: 1rem;
+  padding: 0.6rem 0;
 }
 
 .ticker-piste {
@@ -177,7 +178,7 @@ section > * {
 
 /* Introduction de la carte */
 .carte-intro {
-  min-height: 70svh;
+  padding: 2.5rem 1.25rem;
   background: var(--creme);
 }
 
@@ -189,7 +190,7 @@ section > * {
 /* Scène d'une recette : grande hauteur de défilement, contenu collé à l'écran */
 .scene {
   position: relative;
-  height: 135svh;
+  height: 112svh;
   background: var(--creme);
   --p: 0.5;
 }
@@ -315,7 +316,7 @@ section > * {
 .local {
   background: var(--sapin);
   color: var(--creme);
-  padding: 4.5rem 1.25rem;
+  padding: 3rem 1.25rem;
 }
 
 .local h2 { color: var(--creme); }
@@ -342,7 +343,7 @@ section > * {
 }
 
 /* Où nous trouver */
-.ou { background: var(--creme); padding: 4.5rem 1.25rem; }
+.ou { background: var(--creme); padding: 3rem 1.25rem; }
 
 .ou .grand {
   font-family: "Alfa Slab One", Georgia, serif;
@@ -353,7 +354,7 @@ section > * {
 }
 
 /* Contact */
-.contact { background: var(--creme); padding: 4.5rem 1.25rem; }
+.contact { background: var(--creme); padding: 3rem 1.25rem; }
 
 .contact ul {
   list-style: none;
