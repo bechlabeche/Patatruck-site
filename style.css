@@ -1,0 +1,400 @@
+/* PATATRUCK, charte : rouge #B54A3F, sapin #4A6B5C, crème #F7EEDD, fond #EDE0C6, ardoise #3E4246, doré #F2D193 */
+
+:root {
+  color-scheme: light;
+  --rouge: #B54A3F;
+  --sapin: #4A6B5C;
+  --creme: #F7EEDD;
+  --fond: #EDE0C6;
+  --ardoise: #3E4246;
+  --dore: #F2D193;
+  --entete: 4.6rem;
+}
+
+* { box-sizing: border-box; }
+
+html {
+  overflow-x: clip;
+  scroll-behavior: smooth;
+}
+
+body {
+  margin: 0;
+  overflow-x: clip;
+  font-family: "Bricolage Grotesque", system-ui, sans-serif;
+  font-size: 1.05rem;
+  line-height: 1.55;
+  color: var(--ardoise);
+  background: var(--creme);
+}
+
+h1, h2, h3 {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-weight: 400;
+  line-height: 1.15;
+  margin: 0 0 0.5em;
+}
+
+h2 { font-size: clamp(1.8rem, 7vw, 2.8rem); }
+
+img { max-width: 100%; display: block; }
+
+a { color: var(--rouge); }
+
+/* Sections : fond unique, contenu centré, sans vide superflu */
+section {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 3rem 1.25rem;
+  scroll-margin-top: var(--entete);
+  overflow-x: clip;
+}
+
+section > * {
+  width: 100%;
+  max-width: 1000px;
+}
+
+/* En-tête */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem 1rem;
+  padding: 0.7rem 1rem;
+  background: var(--creme);
+  text-align: center;
+}
+
+.logo {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1.5rem;
+  text-decoration: none;
+}
+
+.pata { color: var(--rouge); }
+.truck { color: var(--ardoise); }
+
+.menu {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 0.3rem 0.9rem;
+  font-weight: 600;
+}
+
+.menu a {
+  color: var(--ardoise);
+  text-decoration: none;
+  font-size: 0.95rem;
+}
+
+.menu a:hover { color: var(--rouge); }
+
+.kicker {
+  font-weight: 800;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--rouge);
+  font-size: 0.85rem;
+  margin: 0 0 0.4rem;
+}
+
+/* Accueil */
+.hero {
+  min-height: calc(100svh - var(--entete));
+  background: var(--creme);
+}
+
+.logo-big {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(2.2rem, 12vw, 5.5rem);
+  line-height: 1;
+  margin: 0;
+  max-width: 100%;
+  white-space: nowrap;
+}
+
+.mascotte {
+  width: min(62vw, 280px);
+  aspect-ratio: 1 / 1;
+  margin: 1.2rem auto;
+}
+
+.mascotte img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.slogan {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(1.3rem, 5vw, 2rem);
+  color: var(--sapin);
+  margin: 0 0 1.2rem;
+}
+
+.bandeau {
+  display: inline-block;
+  margin: 0;
+  padding: 0.8rem 1.5rem;
+  border-radius: 999px;
+  background: var(--dore);
+  color: var(--ardoise);
+  font-size: 1.15rem;
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+/* Bandeau défilant (tapis roulant) */
+.ticker {
+  overflow: hidden;
+  white-space: nowrap;
+  background: transparent;
+  color: var(--sapin);
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: 1rem;
+  padding: 0.6rem 0;
+}
+
+.ticker-piste {
+  display: inline-block;
+  animation: defile 28s linear infinite;
+}
+
+.ticker-piste span { padding-right: 0.4rem; }
+
+@keyframes defile {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+
+/* Introduction de la carte */
+.carte-intro {
+  padding: 2.5rem 1.25rem;
+  background: var(--creme);
+}
+
+.carte-intro p:not(.kicker) {
+  max-width: 34ch;
+  margin: 0 auto;
+}
+
+/* Scène d'une recette : grande hauteur de défilement, contenu collé à l'écran */
+.scene {
+  position: relative;
+  height: 112svh;
+  background: var(--creme);
+  --p: 0.5;
+}
+
+.sticky {
+  position: sticky;
+  top: var(--entete);
+  height: calc(100svh - var(--entete));
+  min-height: 420px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.9rem;
+  padding: 0.6rem 1rem;
+  overflow: hidden;
+}
+
+/* Photo fondue dans le fond : pas de bord visible */
+.plat-photo {
+  width: min(78vw, 400px);
+  aspect-ratio: 4 / 3;
+  transform: translateY(calc((0.5 - var(--p)) * 70px))
+             scale(calc(0.9 + 0.1 * (1 - 4 * (var(--p) - 0.5) * (var(--p) - 0.5))));
+  -webkit-mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+          mask-image: radial-gradient(closest-side, #000 58%, transparent 100%);
+}
+
+.plat-photo img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+/* Affiche entière : son fond est lui-même fondu dans la page */
+.plat-photo.entiere {
+  aspect-ratio: auto;
+  width: min(72vw, 330px);
+  max-height: 40svh;
+  -webkit-mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+          mask-image: linear-gradient(to bottom, transparent, #000 7%, #000 93%, transparent);
+}
+
+.plat-photo.entiere img {
+  height: auto;
+  max-height: 40svh;
+  width: auto;
+  margin: 0 auto;
+  object-fit: contain;
+}
+
+/* Texte qui entre puis sort avec le défilement */
+.plat-texte {
+  max-width: 520px;
+  transform: translateY(calc((0.5 - var(--p)) * 40px));
+}
+
+.titre {
+  font-size: clamp(2rem, 9vw, 3.4rem);
+  margin: 0 0 0.3rem;
+}
+
+.desc {
+  font-size: 1.1rem;
+  margin: 0 0 0.8rem;
+}
+
+.prix-gros {
+  display: inline-block;
+  margin: 0;
+  padding: 0.3rem 1.2rem;
+  border-radius: 999px;
+  background: var(--dore);
+  color: var(--ardoise);
+  font-size: clamp(1.4rem, 6vw, 1.9rem);
+  font-weight: 800;
+  transform: rotate(-2deg);
+}
+
+.note {
+  margin: 0.8rem 0 0;
+  font-size: 1rem;
+}
+
+/* Texte à compléter, bien visible pour ne pas l'oublier */
+.a-completer {
+  display: inline-block;
+  padding: 0.2rem 0.7rem;
+  border: 2px dashed var(--rouge);
+  border-radius: 10px;
+  color: var(--rouge);
+  font-size: 0.95rem;
+}
+
+/* Petits écrans en hauteur : texte un peu plus compact pour tout garder visible */
+@media (max-height: 760px) {
+  .plat-texte .titre { font-size: 1.8rem; }
+  .plat-texte .desc { font-size: 1rem; margin-bottom: 0.5rem; }
+  .plat-texte .note { margin-top: 0.4rem; font-size: 0.92rem; }
+  .prix-gros { font-size: 1.3rem; }
+}
+
+/* Écran large : photo et texte côte à côte */
+@media (min-width: 800px) {
+  .sticky {
+    flex-direction: row;
+    gap: 4rem;
+    padding: 2rem 4rem;
+  }
+
+  .scene:nth-of-type(even) .sticky { flex-direction: row-reverse; }
+
+  .plat-photo { width: min(44vw, 520px); }
+
+  .plat-photo.entiere { width: min(34vw, 380px); max-height: 80svh; }
+  .plat-photo.entiere img { max-height: 80svh; }
+
+  .plat-texte { text-align: left; }
+}
+
+/* Le local (vert sapin, entouré de crème) */
+.local {
+  background: var(--sapin);
+  color: var(--creme);
+  padding: 3rem 1.25rem;
+}
+
+.local h2 { color: var(--creme); }
+
+.liste-local {
+  list-style: none;
+  padding: 0;
+  margin: 1.5rem auto;
+  max-width: 30rem;
+  font-size: 1.2rem;
+}
+
+.liste-local li {
+  padding: 0.9rem 1.2rem;
+  margin: 0.6rem 0;
+  border-radius: 16px;
+  background: rgba(247, 238, 221, 0.12);
+}
+
+.local .accent {
+  font-family: "Alfa Slab One", Georgia, serif;
+  color: var(--dore);
+  font-size: 1.3rem;
+}
+
+/* Où nous trouver */
+.ou { background: var(--creme); padding: 3rem 1.25rem; }
+
+.ou .grand {
+  font-family: "Alfa Slab One", Georgia, serif;
+  font-size: clamp(1.4rem, 5vw, 2.1rem);
+  max-width: 22ch;
+  margin: 0 auto;
+  color: var(--ardoise);
+}
+
+/* Contact */
+.contact { background: var(--creme); padding: 3rem 1.25rem; }
+
+.contact ul {
+  list-style: none;
+  padding: 0;
+  margin: 1rem auto 0;
+  max-width: 28rem;
+}
+
+.contact li {
+  margin: 0.8rem 0;
+  font-size: 1.1rem;
+  word-break: break-word;
+}
+
+.contact a {
+  color: var(--ardoise);
+  font-weight: 600;
+}
+
+/* Pied de page */
+footer {
+  padding: 1.5rem 1rem;
+  text-align: center;
+  font-size: 0.9rem;
+  background: var(--creme);
+}
+
+/* Apparition douce des textes des autres sections (si le JavaScript est actif) */
+.js .reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+.js .reveal.in {
+  opacity: 1;
+  transform: none;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .ticker-piste { animation: none; }
+  .js .reveal { opacity: 1 !important; transform: none !important; transition: none !important; }
+}
