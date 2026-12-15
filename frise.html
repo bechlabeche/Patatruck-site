@@ -1,0 +1,353 @@
+<!DOCTYPE html>
+<!--
+  FRISE « HÉRITAGE » : un seul fichier (HTML + CSS + JavaScript).
+  Pour changer le contenu :
+    1. Le titre du bandeau : cherchez "NOM_DU_PROJET" ci-dessous.
+    2. Chaque étape est un bloc <section class="etape">. Modifiez l'année, le titre et le texte.
+    3. Pour ajouter une étape : copiez un bloc <section class="etape"> et mettez-le à la bonne place
+       (ordre chronologique). Le menu déroulant se met à jour tout seul.
+    4. Pour remplacer la couleur par une photo : dans la <figure class="visuel">, remplacez
+       la ligne style et ajoutez <img src="images/votre-photo.jpg" alt="..."> à la place.
+-->
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <title>NOM_DU_PROJET · Notre histoire</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Source+Sans+3:wght@400;600&display=swap" rel="stylesheet">
+  <style>
+    /* ---------- Couleurs (modifiables ici) ---------- */
+    :root {
+      --marine: #1d2a44;
+      --creme: #f6f1e7;
+      --bordeaux: #6d1f2b;
+      --or: #b8945a;
+      --texte: #2b2f3a;
+      --serif: "Playfair Display", Georgia, serif;
+      --sans: "Source Sans 3", system-ui, sans-serif;
+      --bandeau: 64px;
+    }
+
+    * { box-sizing: border-box; }
+
+    html {
+      scroll-behavior: smooth;
+      color-scheme: light;
+      scroll-padding-top: calc(var(--bandeau) + 12px);
+    }
+
+    body {
+      margin: 0;
+      background: var(--creme);
+      color: var(--texte);
+      font-family: var(--sans);
+      font-size: 1.05rem;
+      line-height: 1.65;
+      overflow-x: clip;
+    }
+
+    /* ---------- Bandeau fixe ---------- */
+    .bandeau {
+      position: fixed;
+      inset: 0 0 auto 0;
+      height: var(--bandeau);
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.75rem;
+      padding: 0 1rem;
+      background: var(--marine);
+      color: var(--creme);
+      border-bottom: 1px solid var(--or);
+    }
+
+    .bandeau h1 {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: 1.25rem;
+      letter-spacing: 0.04em;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .bandeau label {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+    }
+
+    /* Menu déroulant natif : sur téléphone, il s'ouvre dans le sélecteur du système */
+    .choix-epoque {
+      min-width: 0;
+      max-width: 62%;
+      padding: 0.5rem 2rem 0.5rem 0.75rem;
+      font: inherit;
+      font-size: 0.95rem;
+      color: var(--marine);
+      background: var(--creme) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%231d2a44' stroke-width='1.6' fill='none'/%3E%3C/svg%3E") no-repeat right 0.7rem center;
+      border: 1px solid var(--or);
+      border-radius: 2px;
+      appearance: none;
+      -webkit-appearance: none;
+    }
+
+    .choix-epoque:focus-visible { outline: 2px solid var(--or); outline-offset: 2px; }
+
+    /* ---------- Ligne du temps ---------- */
+    .frise {
+      position: relative;
+      max-width: 980px;
+      margin: 0 auto;
+      padding: calc(var(--bandeau) + 3rem) 1.5rem 4rem;
+    }
+
+    /* Fine ligne verticale qui relie toutes les étapes */
+    .frise::before {
+      content: "";
+      position: absolute;
+      top: calc(var(--bandeau) + 3rem);
+      bottom: 4rem;
+      left: 1.5rem;
+      width: 1px;
+      background: var(--or);
+    }
+
+    @media (min-width: 760px) {
+      .frise::before { left: 50%; transform: translateX(-0.5px); }
+    }
+
+    .etape {
+      position: relative;
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 1.5rem;
+      padding: 0 0 6rem 3.25rem;
+      scroll-margin-top: calc(var(--bandeau) + 12px);
+    }
+
+    /* Point sur la ligne, à chaque année */
+    .etape::before {
+      content: "";
+      position: absolute;
+      left: -6px; /* centré sur la ligne verticale */
+      top: 0.9rem;
+      width: 13px;
+      height: 13px;
+      border-radius: 50%;
+      background: var(--creme);
+      border: 2px solid var(--bordeaux);
+    }
+
+    .annee {
+      margin: 0;
+      font-family: var(--serif);
+      font-weight: 700;
+      font-size: clamp(3.5rem, 14vw, 6.5rem);
+      line-height: 0.95;
+      color: var(--marine);
+    }
+
+    .titre-etape {
+      margin: 0.5rem 0 0.6rem;
+      font-family: var(--serif);
+      font-weight: 400;
+      font-size: clamp(1.5rem, 5vw, 2rem);
+      color: var(--bordeaux);
+    }
+
+    .recit p { margin: 0 0 0.8rem; max-width: 60ch; }
+
+    /* Image : bloc de couleur avec légende en attendant les vraies photos */
+    .visuel {
+      margin: 0.5rem 0 0;
+      aspect-ratio: 4 / 3;
+      background: var(--couleur, var(--marine));
+      display: flex;
+      align-items: flex-end;
+      padding: 1rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .visuel img {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .visuel figcaption {
+      position: relative;
+      color: var(--creme);
+      font-size: 0.9rem;
+      letter-spacing: 0.04em;
+      background: rgba(29, 42, 68, 0.55);
+      padding: 0.3rem 0.6rem;
+    }
+
+    @media (min-width: 760px) {
+      .etape {
+        grid-template-columns: 1fr 1fr;
+        gap: 2.5rem;
+        align-items: center;
+        padding: 0 0 8rem 0;
+      }
+      /* Étapes impaires : texte à gauche de la ligne, image à droite */
+      .etape:nth-child(odd) .texte { grid-column: 1; text-align: right; }
+      .etape:nth-child(odd) .visuel { grid-column: 2; grid-row: 1; }
+      .etape:nth-child(even) .texte { grid-column: 2; }
+      .etape:nth-child(even) .visuel { grid-column: 1; grid-row: 1; }
+      .etape::before { left: calc(50% - 6px); top: 50%; }
+      .etape:nth-child(odd) .recit p { margin-left: auto; }
+      .etape .texte { padding: 0 1rem; }
+      .etape:nth-child(odd) .texte { padding-right: 2.5rem; }
+      .etape:nth-child(even) .texte { padding-left: 2.5rem; }
+      .etape { padding-left: 0; }
+    }
+
+    .texte { min-width: 0; }
+
+    /* ---------- Apparition en fondu ---------- */
+    .js .fondu {
+      opacity: 0;
+      transform: translateY(24px);
+      transition: opacity 0.9s ease, transform 0.9s ease;
+    }
+
+    .js .fondu.visible {
+      opacity: 1;
+      transform: none;
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      .js .fondu { opacity: 1; transform: none; transition: none; }
+    }
+
+    /* ---------- Pied de page ---------- */
+    footer {
+      text-align: center;
+      padding: 2rem 1rem 3rem;
+      font-family: var(--serif);
+      font-style: italic;
+      color: var(--marine);
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Bandeau fixe avec le titre et le menu « Choisir une époque » -->
+  <header class="bandeau">
+    <h1>NOM_DU_PROJET</h1>
+    <label for="epoque">Choisir une époque</label>
+    <select id="epoque" class="choix-epoque">
+      <!-- Les options sont créées automatiquement à partir des étapes ci-dessous -->
+    </select>
+  </header>
+
+  <main class="frise">
+
+    <!-- ===== ÉTAPE 1 ===== -->
+    <!-- Modifiez l'année, le titre et le texte. Gardez data-annee identique à l'année affichée. -->
+    <section class="etape" data-annee="2026" data-titre="L'idée">
+      <div class="texte fondu">
+        <p class="annee">2026</p>
+        <h2 class="titre-etape">L'idée</h2>
+        <div class="recit">
+          <!-- Texte à remplacer : 2 à 3 phrases de récit -->
+          <p>Une idée simple : servir la pomme de terre au four, garnie, à emporter, avec des produits du coin. Texte d'exemple à remplacer par votre récit.</p>
+        </div>
+      </div>
+      <figure class="visuel fondu" style="--couleur: #1d2a44">
+        <!-- Pour une photo : remplacez la ligne style par <img src="images/etape1.jpg" alt="..."> -->
+        <figcaption>Photo à venir</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== ÉTAPE 2 ===== -->
+    <section class="etape" data-annee="2026" data-titre="Les producteurs">
+      <div class="texte fondu">
+        <p class="annee">2026</p>
+        <h2 class="titre-etape">Les producteurs</h2>
+        <div class="recit">
+          <p>Des pommes de terre de Vielsalm, une fromagerie bio de la région et une ferme à Petit-Thier. Texte d'exemple à remplacer.</p>
+        </div>
+      </div>
+      <figure class="visuel fondu" style="--couleur: #6d1f2b">
+        <figcaption>Photo à venir</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== ÉTAPE 3 ===== -->
+    <section class="etape" data-annee="2027" data-titre="Ouverture">
+      <div class="texte fondu">
+        <p class="annee">2027</p>
+        <h2 class="titre-etape">Ouverture</h2>
+        <div class="recit">
+          <p>Premières sorties à Vielsalm, Gouvy et dans les zonings de la région, à partir de septembre 2027. Texte d'exemple à remplacer.</p>
+        </div>
+      </div>
+      <figure class="visuel fondu" style="--couleur: #b8945a">
+        <figcaption>Photo à venir</figcaption>
+      </figure>
+    </section>
+
+    <!-- ===== AJOUTEZ VOS ÉTAPES ICI ===== -->
+
+  </main>
+
+  <footer>NOM_DU_PROJET · à suivre</footer>
+
+  <script>
+    // Indique au CSS que le JavaScript est actif (sinon tout reste visible)
+    document.documentElement.classList.add('js');
+
+    const etapes = [...document.querySelectorAll('.etape')];
+    const select = document.getElementById('epoque');
+
+    // 1. Construit le menu déroulant à partir des étapes
+    etapes.forEach((etape, i) => {
+      const option = document.createElement('option');
+      option.value = i;
+      option.textContent = etape.dataset.annee + ' · ' + etape.dataset.titre;
+      select.appendChild(option);
+    });
+
+    // 2. Choisir une époque fait défiler jusqu'à l'étape
+    select.addEventListener('change', () => {
+      const etape = etapes[Number(select.value)];
+      etape.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    });
+
+    // 3. Le menu suit le défilement : il affiche l'étape la plus proche du haut de l'écran
+    const suivi = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          select.value = etapes.indexOf(entree.target);
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' }); // zone de lecture au milieu de l'écran
+    etapes.forEach((etape) => suivi.observe(etape));
+
+    // 4. Fait apparaître les textes et images en fondu
+    const fondu = new IntersectionObserver((entrees) => {
+      entrees.forEach((entree) => {
+        if (entree.isIntersecting) {
+          entree.target.classList.add('visible');
+          fondu.unobserve(entree.target);
+        }
+      });
+    }, { threshold: 0.2 });
+    document.querySelectorAll('.fondu').forEach((el) => fondu.observe(el));
+  </script>
+</body>
+</html>
