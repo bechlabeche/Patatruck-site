@@ -245,7 +245,6 @@ section > * {
 /* Texte qui entre puis sort avec le défilement */
 .plat-texte {
   max-width: 520px;
-  opacity: calc(clamp(0, (var(--p) - 0.1) * 5, 1) * clamp(0, (0.92 - var(--p)) * 5, 1));
   transform: translateY(calc((0.5 - var(--p)) * 40px));
 }
 
